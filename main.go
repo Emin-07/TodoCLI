@@ -75,9 +75,10 @@ func getTasks(name string) {
 	if err != nil {
 		panic(err)
 	}
+	// writer := tabwriter.NewWriter(os.Stdout, 0, 2, 4, ' ', 0)
 	for slice := range data {
 		if data[slice][0] == name {
-			fmt.Println(data[slice])
+			fmt.Printf("%v\t%v\t%v\n", data[slice][0], data[slice][1], data[slice][2])
 		}
 	}
 }
@@ -135,7 +136,7 @@ func deleteTask(name string) {
 		if data[i][0] == name {
 			userTaskCount++
 			tasksId[userTaskCount] = count
-			fmt.Println(userTaskCount, data[i])
+			fmt.Printf("%v) %v\t%v\t%v\n", userTaskCount, data[i][0], data[i][1], data[i][2])
 		}
 	}
 
@@ -184,7 +185,7 @@ func updateTask(name string) {
 		if data[i][0] == name {
 			userTaskCount++
 			tasksId[userTaskCount] = count
-			fmt.Println(userTaskCount, data[i])
+			fmt.Printf("%v) %v\t%v\t%v\n", userTaskCount, data[i][0], data[i][1], data[i][2])
 		}
 	}
 
@@ -227,11 +228,11 @@ func updateTask(name string) {
 func main() {
 	for {
 		var keepOn int
-		fmt.Println("Do you want to interact with data? 0-No, 1-Yes ")
+		fmt.Println("Do you want to interact with data? \n0)No\t 1)Yes ")
 		fmt.Scan(&keepOn)
 		if keepOn == 1 {
 			var whichAction int
-			fmt.Println("What action do you want to do:\n 1-Create \n 2-Read \n 3-Update \n 4-Delete")
+			fmt.Println("What action do you want to do:\n1)\tCreate \n2)\tRead \n3)\tUpdate \n4)\tDelete")
 			fmt.Scan(&whichAction)
 			WriteBase()
 			switch whichAction {
